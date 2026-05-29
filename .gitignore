@@ -1,0 +1,32 @@
+# Sensitive and computer-local material
+local-only/*
+!local-only/README.md
+
+# Secrets and authentication
+.env
+.env.*
+!.env.example
+*credential*
+*credentials*
+*token*
+*secret*
+*.pem
+*.key
+
+# Caches, logs, and temporary stores
+.tmp/
+tmp/
+.cache/
+cache/
+logs/
+*.log
+*.db
+*.sqlite
+__pycache__/
+*.pyc
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

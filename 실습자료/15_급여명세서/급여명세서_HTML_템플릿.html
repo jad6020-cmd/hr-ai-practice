@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>급여명세서 · {{사번}} {{이름}}</title>
+<style>
+body { font-family: 'Noto Sans KR', sans-serif; background: #faf9f5; margin: 0; padding: 24px; color: #1a1a1a; }
+.container { max-width: 680px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.header { border-bottom: 2px solid #1a1a1a; padding-bottom: 16px; margin-bottom: 24px; }
+.header h1 { margin: 0; font-size: 24px; }
+.header .subtitle { color: #cc785c; font-size: 13px; letter-spacing: 1px; margin-bottom: 4px; }
+.info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; font-size: 13px; margin-bottom: 24px; }
+.info-row { display: flex; }
+.info-label { color: #666; min-width: 80px; }
+.info-value { color: #1a1a1a; font-weight: 600; }
+.section-title { font-size: 14px; font-weight: 700; margin: 24px 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #ddd; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table th, table td { padding: 8px 12px; text-align: right; border-bottom: 1px solid #f0f0f0; }
+table th:first-child, table td:first-child { text-align: left; }
+table th { color: #666; font-weight: 500; background: #fafafa; }
+.total-row { font-weight: 700; background: #f3f0e6; }
+.net-pay { background: #1a1a1a; color: white; padding: 16px 20px; margin-top: 24px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+.net-pay-label { font-size: 12px; opacity: 0.8; }
+.net-pay-amount { font-size: 22px; font-weight: 700; }
+.footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #eee; font-size: 11px; color: #999; text-align: center; }
+@media print { body { background: white; padding: 0; } .container { box-shadow: none; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="subtitle">PAYSLIP · 급여명세서</div>
+<h1>{{지급년월}} 급여명세서</h1>
+</div>
+
+<div class="info">
+<div class="info-row"><span class="info-label">사번</span><span class="info-value">{{사번}}</span></div>
+<div class="info-row"><span class="info-label">성명</span><span class="info-value">{{이름}}</span></div>
+<div class="info-row"><span class="info-label">부서</span><span class="info-value">{{부서}}</span></div>
+<div class="info-row"><span class="info-label">직급</span><span class="info-value">{{직급}}</span></div>
+<div class="info-row"><span class="info-label">지급일</span><span class="info-value">{{지급일}}</span></div>
+<div class="info-row"><span class="info-label">계좌</span><span class="info-value">{{계좌_마스킹}}</span></div>
+</div>
+
+<div class="section-title">지급 내역</div>
+<table>
+<tr><th>항목</th><th>금액 (원)</th></tr>
+<tr><td>기본급</td><td>{{기본급}}</td></tr>
+<tr><td>식대 (비과세)</td><td>{{식대}}</td></tr>
+<tr><td>자가운전보조금 (비과세)</td><td>{{자가운전}}</td></tr>
+<tr class="total-row"><td>총 지급액</td><td>{{총지급액}}</td></tr>
+</table>
+
+<div class="section-title">공제 내역</div>
+<table>
+<tr><th>항목</th><th>금액 (원)</th></tr>
+<tr><td>국민연금 (4.5%)</td><td>{{국민연금}}</td></tr>
+<tr><td>건강보험 (3.545%)</td><td>{{건강보험}}</td></tr>
+<tr><td>장기요양보험 (12.95%)</td><td>{{장기요양}}</td></tr>
+<tr><td>고용보험 (0.9%)</td><td>{{고용보험}}</td></tr>
+<tr><td>소득세</td><td>{{소득세}}</td></tr>
+<tr><td>지방소득세</td><td>{{지방세}}</td></tr>
+<tr class="total-row"><td>공제 합계</td><td>{{공제계}}</td></tr>
+</table>
+
+<div class="net-pay">
+<div>
+<div class="net-pay-label">실수령액</div>
+<div style="font-size:10px;opacity:0.6;">NET PAY</div>
+</div>
+<div class="net-pay-amount">{{실수령액}} 원</div>
+</div>
+
+<div class="footer">
+주식회사 노을테크 · 서울 성수동 · 사업자번호 000-00-00000<br>
+본 급여명세서에 관한 문의는 인사팀(hr@noeultech-test.com)으로 연락주세요.
+</div>
+
+</div>
+
+</body>
+</html>

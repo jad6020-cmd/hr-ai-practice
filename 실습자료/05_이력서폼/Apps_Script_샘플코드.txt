@@ -1,0 +1,90 @@
+// Google Apps Script 샘플 — 이력서 폼 백엔드
+// 사용법: script.google.com에서 새 프로젝트 → 이 코드 붙여넣기 → 웹앱 배포
+
+// =================================
+// 1. doGet — 폼 HTML 제공
+// =================================
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('form')
+    .setTitle('노을테크 채용 지원')
+    .setSandboxMode(HtmlService.SandboxMode.IFRAME);
+}
+
+// =================================
+// 2. doPost — 폼 제출 처리
+// =================================
+function doPost(e) {
+  try {
+    const data = e.parameter;
+    
+    // Sheets에 기록
+    const sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheetByName('지원자');
+    sheet.appendRow([
+      new Date(),
+      data.name,
+      data.email,
+      data.phone,
+      data.position,
+      data.portfolio || '',
+      data.intro || '',
+      data.expected_salary || '',
+      data.available_date || '',
+      data.referrer || ''
+    ]);
+    
+    // 관리자 알림 (선택)
+    sendSlackNotification(data);
+    
+    return ContentService
+      .createTextOutput(JSON.stringify({status: 'success'}))
+      .setMimeType(ContentService.MimeType.JSON);
+      
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({status: 'error', message: err.message}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// =================================
+// 3. Slack 알림
+// =================================
+function sendSlackNotification(data) {
+  const webhook = 'YOUR_SLACK_WEBHOOK_URL';
+  const payload = {
+    text: `🎉 새 지원자: ${data.name} (${data.position})`
+  };
+  
+  UrlFetchApp.fetch(webhook, {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify(payload)
+  });
+}
+
+// =================================
+// 4. 일일 요약 (트리거 설정)
+// =================================
+function dailySummary() {
+  const sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheetByName('지원자');
+  const data = sheet.getDataRange().getValues();
+  
+  // 어제 지원자 필터링
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  yesterday.setHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  
+  const yesterdayCount = data.filter(row => {
+    const date = new Date(row[0]);
+    return date >= yesterday && date < today;
+  }).length;
+  
+  // 이메일 발송
+  MailApp.sendEmail({
+    to: 'hr@noeultech-test.com',
+    subject: `[채용 일일 요약] ${yesterdayCount}명 지원`,
+    body: `어제 지원자 ${yesterdayCount}명. 자세한 내용은 Sheets에서 확인.`
+  });
+}
